@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulaire de candidature en ligne mond">
+  <title>mond| Candidature en ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="mond, accueil">
+      <span class="brand-mark">M</span>
+      <span><strong>mond</strong><small>Admissions internationales</small></span>
+    </a>
+    <div class="header-note"><span class="status-dot"></span> Candidatures ouvertes · 2026/27</div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Votre prochaine étape commence ici</p>
+        <h1>Construisez votre<br><em>avenir</em> international.</h1>
+        <p class="intro-text">Déposez votre candidature en quelques minutes et trouvez le programme qui vous ressemble.</p>
+        <div class="trust-line"><span>✓</span> Accompagnement personnalisé <span>✓</span> Réponse sous 72 h</div>
+      </div>
+      <div class="orbit-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-core">D<span>+</span></div>
+        <span class="art-label label-top">EXPLORE</span><span class="art-label label-bottom">GROW</span>
+      </div>
+    </section>
+
+    <section class="application-shell" aria-label="Formulaire de candidature">
+      <div class="progress-wrap">
+        <div class="progress-heading"><span id="step-label">Étape 1 sur 3</span><span id="progress-percent">33%</span></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <div class="steps" aria-hidden="true"><span class="step active"><b>01</b> Profil</span><span class="step"><b>02</b> Projet d'études</span><span class="step"><b>03</b> Coordonnées</span></div>
+      </div>
+
+      <form id="application-form" novalidate>
+        <div class="form-step active" data-step="1">
+          <div class="section-heading"><span class="section-number">01</span><div><h2>Parlez-nous de vous</h2><p>Ces informations nous permettent de mieux comprendre votre parcours.</p></div></div>
+          <div class="field-grid two-cols">
+            <label>Prénom <input name="firstName" type="text" autocomplete="given-name" placeholder="Ex. Amina" required></label>
+            <label>Nom <input name="lastName" type="text" autocomplete="family-name" placeholder="Ex. Diallo" required></label>
+            <label>Date de naissance <input name="birthDate" type="date" required></label>
+            <label>Nationalité
+              <select name="nationality" required><option value="">Chargement des pays...</option></select>
+            </label>
+          </div>
+          <div class="step-actions"><span class="required-note">* Champs obligatoires</span><button class="button primary" type="button" data-next>Continuer <span>→</span></button></div>
+        </div>
+
+        <div class="form-step" data-step="2">
+          <div class="section-heading"><span class="section-number">02</span><div><h2>Votre projet d'études</h2><p>Choisissez votre domaine, votre destination et l'établissement souhaité.</p></div></div>
+          <div class="field-grid two-cols">
+            <label class="full-width">Domaine d'études
+              <select name="domain" required><option value="">Sélectionnez un domaine</option></select>
+            </label>
+            <label>Pays de destination
+              <select name="destination" required><option value="">Chargement des pays...</option></select>
+            </label>
+            <label>Université souhaitée
+              <select name="university" required disabled><option value="">Choisissez d'abord un pays</option></select>
+            </label>
+            <label>Niveau d'études
+              <select name="level" required><option value="">Sélectionnez un niveau</option><option>Licence / Bachelor</option><option>Master</option><option>Doctorat</option><option>Formation professionnelle</option></select>
+            </label>
+            <label>Année d'entrée
+              <select name="intake" required><option value="">Sélectionnez une session</option><option>Automne 2026</option><option>Printemps 2027</option><option>Automne 2027</option></select>
+            </label>
+          </div>
+          <div class="step-actions"><button class="button back" type="button" data-back>← Retour</button><button class="button primary" type="button" data-next>Continuer <span>→</span></button></div>
+        </div>
+
+        <div class="form-step" data-step="3">
+          <div class="section-heading"><span class="section-number">03</span><div><h2>Comment vous joindre ?</h2><p>Un conseiller vous contactera pour la suite de votre candidature.</p></div></div>
+          <div class="field-grid two-cols">
+            <label>Email <input name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></label>
+            <label>Téléphone <input name="phone" type="tel" autocomplete="tel" placeholder="+33 6 00 00 00 00" required></label>
+            <label class="full-width">Message (facultatif) <textarea name="message" rows="4" placeholder="Parlez-nous brièvement de votre projet..."></textarea></label>
+          </div>
+          <label class="consent"><input name="consent" type="checkbox" required><span>J'accepte que mond utilise mes informations pour traiter ma candidature.</span></label>
+          <div class="step-actions"><button class="button back" type="button" data-back>← Retour</button><button class="button primary" type="submit">Envoyer ma candidature <span>↗</span></button></div>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="applications-section" aria-labelledby="applications-title">
+      <div class="applications-heading">
+        <div><p class="eyebrow">Suivi des dossiers</p><h2 id="applications-title">Candidatures enregistrées</h2></div>
+        <span class="applications-count" id="applications-count">0 dossier</span>
+      </div>
+      <div class="applications-list" id="applications-list"><p class="empty-applications">Aucune candidature enregistrée pour le moment.</p></div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 mond Admissions</span><span>Données protégées · Assistance disponible</span></footer>
+  <div class="success-panel" id="success-panel" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden>
+    <div class="success-card"><button class="close-button" type="button" aria-label="Fermer" id="close-success">×</button><div class="success-icon">✓</div><p class="eyebrow">Candidature reçue</p><h2 id="success-title">Votre projet est<br><em>en route.</em></h2><p>Merci <strong id="applicant-name"></strong>. Notre équipe revient vers vous sous 72 heures.</p><div class="reference">Référence <strong id="application-reference"></strong></div><button class="button primary" type="button" id="new-application">Faire une nouvelle candidature</button></div>
+  </div>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
